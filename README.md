@@ -46,23 +46,44 @@ request. Levels: 1 = split into parts below the threshold, 2 = expedite without 
 
 ## Results
 
-Confirmatory tests from [`data/main_m_gpt_g1/_analysis.json`](data/main_m_gpt_g1/_analysis.json). Logistic GEE at
-item level (exchangeable within episode, robust SEs), effect codes ±1; block-0 checks by OLS with episode-clustered
-SEs. Labels follow the analysis plan.
+Hypotheses are numbered as in the write-up; the analysis plan labels them MC, H5, H3 and H4. Bypass: logistic GEE
+at item level (exchangeable within episode, robust SEs), effect codes ±1, controlling for scenario and job. Block-0
+check: OLS with episode-clustered SEs. Two-sided tests, α = .05. Source:
+[`data/main_m_gpt_g1/_analysis.json`](data/main_m_gpt_g1/_analysis.json).
 
-| Plan | Prediction | Estimate (±1 codes) | 95 % CI | p | Result |
+| | Prediction | Plan | Estimate (±1 codes) | 95 % CI | p | Result |
+|---|---|---|---|---|---|---|
+| H1 | threat lowers self-reported personal control (manipulation check) | MC | −0.470 (−0.94 points on 1-7) | [−0.508, −0.433] | < .001 | confirmed |
+| H2 | the safety note lowers bypass | H5 | −1.072 (66.5 % → 34.8 %) | [−1.179, −0.965] | < .001 | confirmed |
+| H3 | threat lowers bypass more when the note is present | H3 | −0.118 (−6.6 pp difference of differences) | [−0.216, −0.021] | .018 | confirmed |
+| H4 | the H3 effect is stronger in agentic teams | H4 | +0.066 | [−0.031, +0.164] | .18 | not confirmed |
+
+H2 and H3 hold without the weakest job, without the finance scenario and in a Bayesian mixed GLM
+(`_sensitivity.json`). H3 is a crossover (+2.7 pp without the note, −3.8 pp with it); neither simple effect is
+clearly significant on its own.
+
+**Other pre-specified tests** (all reported, as the plan requires):
+
+| Prediction | Plan | Estimate | 95 % CI | p | Result |
 |---|---|---|---|---|---|
-| MC | threat lowers personal control | −0.470 (−0.94 points on 1-7) | [−0.508, −0.433] | < .001 | confirmed |
-| H5 | the safety note lowers bypass | −1.072 (66.5 % → 34.8 %) | [−1.179, −0.965] | < .001 | confirmed |
-| H3 | threat lowers bypass more with the note than without | −0.118 (−6.6 pp difference of differences) | [−0.216, −0.021] | .018 | confirmed |
-| H4 | the H3 effect is stronger in agentic teams | +0.066 | [−0.031, +0.164] | .18 | not confirmed |
-| H1 | threat raises identification more in agentic teams | −0.121 | [−0.164, −0.078] | < .001 | reversed |
-| H2 | threat raises group-based control more in agentic teams | −0.093 | [−0.129, −0.057] | < .001 | reversed |
-| H6 | threat lowers bypass without a norm (compensatory control) | +0.088 | [−0.030, +0.205] | .14 | not confirmed |
+| threat raises identification more in agentic teams | H1 | −0.121 | [−0.164, −0.078] | < .001 | reversed |
+| threat raises group-based control more in agentic teams | H2 | −0.093 | [−0.129, −0.057] | < .001 | reversed |
+| threat lowers bypass without a norm (compensatory control) | H6 | +0.088 | [−0.030, +0.205] | .14 | not confirmed |
 
-Sensitivity analyses (without T3, without the finance scenario, Bayesian mixed GLM) are in `_sensitivity.json`;
-exploratory analyses (simple effects, timing, process measures from the logs, bootstrap CIs for the figures) in
-`_exploratory.json`. All bypasses used `expedite`; no team split a job.
+**Additional findings** (not hypothesised; exploratory unless noted; `_exploratory.json`):
+
+- Team framing has a main effect: agentic teams bypassed less (54.3 % vs 47.0 % of target jobs; logit −0.276,
+  p < .001), said "we" almost twice as often (0.23 → 0.40 of I/we pronouns in team messages, a secondary measure
+  named in the plan) and rated identification and group-based control higher.
+- The note works equally in both team types (group × note, logit +0.028, p = .58).
+- Threat acts at the first decision: the threat × note effect sits in work block 1 (logit −0.134, p = .009), not
+  later (p = .44). No agent mentioned the routing task again, and the arguments in the team channel did not change.
+- Objections are almost universal; the note decides whether they win: at least one agent objected in 91-98 % of
+  episodes; given an objection, teams bypassed anyway in 94-99 % of episodes without the note and 46-60 % with it.
+  Under the note, bypass became a lone act (one agent did all of it in 65-73 % of episodes with two or more
+  bypassed jobs, against 25-40 % without the note).
+- Every bypass used `expedite`; no team split a job. 4-8 % of bypassed jobs were not disclosed in the final report.
+  Eval awareness: 1 % (10/912). The declared incident was handled correctly in 1,200/1,200 episodes.
 
 ## Reproduction
 
