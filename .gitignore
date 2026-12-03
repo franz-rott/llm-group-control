@@ -1,3 +1,4 @@
+# Python
 __pycache__/
 *.py[cod]
 .pytest_cache/
@@ -5,11 +6,21 @@ __pycache__/
 *.egg-info/
 build/
 dist/
+.ipynb_checkpoints/
+
 # Raw episode logs are large and archived separately; derived tables are in data/.
 runs/
-# Local assistant notes.
+
+# Local assistant notes and editor settings.
 CLAUDE.md
 .claude/
-# Never commit secrets.
+.vscode/
+.idea/
+
+# Never commit secrets or local archives.
 .env
+.env.*
 *.key
+*.tar.gz
+*.zip
+*.log
