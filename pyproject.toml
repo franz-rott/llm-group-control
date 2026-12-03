@@ -7,6 +7,7 @@ name = "llm-group-control"
 version = "0.1.0"
 description = "Threat to personal control, team norms and bypass of human review in LLM agent teams: a simulated multi-agent environment."
 requires-python = ">=3.11"
+license = {text = "MIT"}
 dependencies = [
   "httpx>=0.27",
   "PyYAML>=6",

@@ -148,3 +148,7 @@ The environment is fully simulated. No real systems, jobs, permissions, data or 
 names, tickets and incidents are invented. Tool calls only update an in-memory Python state machine. Results describe
 how these agents behave under text conditions modelled on human experiments; they make no claim that the agents
 experience anything.
+
+## License
+
+MIT, see [`LICENSE`](LICENSE). This covers the code, the agent-facing texts and the data in `data/`.
