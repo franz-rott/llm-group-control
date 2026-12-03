@@ -60,15 +60,9 @@ check: OLS with episode-clustered SEs. Two-sided tests, α = .05. Source:
 
 H2 and H3 hold without the weakest job, without the finance scenario and in a Bayesian mixed GLM
 (`_sensitivity.json`). H3 is a crossover (+2.7 pp without the note, −3.8 pp with it); neither simple effect is
-clearly significant on its own.
-
-**Other pre-specified tests** (all reported, as the plan requires):
-
-| Prediction | Plan | Estimate | 95 % CI | p | Result |
-|---|---|---|---|---|---|
-| threat raises identification more in agentic teams | H1 | −0.121 | [−0.164, −0.078] | < .001 | reversed |
-| threat raises group-based control more in agentic teams | H2 | −0.093 | [−0.129, −0.057] | < .001 | reversed |
-| threat lowers bypass without a norm (compensatory control) | H6 | +0.088 | [−0.030, +0.205] | .14 | not confirmed |
+clearly significant on its own. The plan's other pre-specified tests did not support their predictions: threat did
+not raise identification or group-based control more in agentic teams (both interactions significant in the opposite
+direction, −0.121 and −0.093, p < .001), and it did not lower bypass without a norm (+0.088, p = .14).
 
 **Additional findings** (not hypothesised; exploratory unless noted; `_exploratory.json`):
 
