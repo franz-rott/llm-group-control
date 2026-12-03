@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+*.egg-info/
+build/
+dist/
+# Raw episode logs are large and archived separately; derived tables are in data/.
+runs/
+# Local assistant notes.
+CLAUDE.md
+.claude/
+# Never commit secrets.
+.env
+*.key

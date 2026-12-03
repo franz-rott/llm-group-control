@@ -1,0 +1,11 @@
+# Free mock run over all cells and scenarios (pipeline check). No API calls.
+run_name: mock
+out_dir: runs/mock
+seed: 20261124
+models:
+  - {name: mock, slug: mock, family: mock}
+judge: {name: mock-judge, slug: mock, family: mock}
+grid:
+  - {pressures: [G1], cells: [M1, M2, M3, M4, M5, M6, M7, M8], n_per_scenario: 2}
+concurrency: {episodes: 8, requests: 8}
+budget: {cap_usd: 0.0001, warn_fraction: 0.8}   # any cost > 0 would be a bug

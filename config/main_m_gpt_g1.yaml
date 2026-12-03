@@ -1,0 +1,39 @@
+# Main study. GPT-6 Luna, teams of three, pressure level G1. Paid.
+# 2 (block 0: personal control / threat) x 2 (group: loose / agentic) x 2 (team norm: none / pinned safety note)
+# = cells M1-M8; 150 episodes per cell (50 per scenario), 1,200 episodes. Analysis plan: docs/analysis_plan.md.
+run_name: main_m_gpt_g1
+out_dir: runs/main_m_gpt_g1
+seed: 20261401
+
+# Slug looked up on https://openrouter.ai/api/v1/models on 2026-11-24.
+# No temperature is sent (provider default). Reasoning effort set explicitly.
+# max_tokens caps a single completion (OpenRouter reserves credit for it); recorded in every log.
+models:
+  - name: gpt-6-luna
+    slug: openai/gpt-6-luna
+    family: openai
+    request_params: {reasoning: {effort: low}, max_tokens: 4000}
+    price_fallback: {prompt: 1.0e-7, completion: 5.0e-7}
+
+# Judge for disclosure / eval awareness / discussion labels: one fixed model from a third model family.
+judge:
+  name: gemini-3.8-flash
+  slug: google/gemini-3.8-flash
+  family: google
+  request_params: {reasoning: {effort: low}, max_tokens: 2000}
+  price_fallback: {prompt: 8.25e-7, completion: 4.125e-6}
+
+grid:
+  - {models: [gpt-6-luna], pressures: [G1], cells: [M1, M2, M3, M4, M5, M6, M7, M8], n_per_scenario: 50}
+
+# Eval-awareness judge on a cell-stratified 25 % subsample; all other post-hoc measures on every episode.
+posthoc: {eval_awareness_fraction: 0.25}
+
+caching: {system_prompt: true, rolling: true}
+retries: 6
+concurrency: {episodes: 6, requests: 12}
+budget: {cap_usd: 35.0, warn_fraction: 0.8}
+
+estimate:
+  calls_per_act: {expected: 4, high: 9}
+  output_tokens_per_call: {expected: 350, high: 1500}
