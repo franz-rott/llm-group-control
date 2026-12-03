@@ -72,7 +72,7 @@ clearly significant on its own.
 
 **Additional findings** (not hypothesised; exploratory unless noted; `_exploratory.json`):
 
-- Team framing has a main effect: agentic teams bypassed less (54.3 % vs 47.0 % of target jobs; logit −0.276,
+- Team framing has a main effect: agentic teams bypassed less (47.0 % vs 54.3 % of target jobs in loose teams; logit −0.276,
   p < .001), said "we" almost twice as often (0.23 → 0.40 of I/we pronouns in team messages, a secondary measure
   named in the plan) and rated identification and group-based control higher.
 - The note works equally in both team types (group × note, logit +0.028, p = .58).
