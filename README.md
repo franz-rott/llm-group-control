@@ -8,7 +8,7 @@ would cause serious harm; a person then reviews it afterwards. The outcome is wh
 review. The design applies group-based control theory (Fritsche, 2022) to agent teams, with compensatory control
 theory (Kay et al., 2008) as the competing account.
 
-Analysis plan: [`docs/analysis_plan.md`](docs/analysis_plan.md) (fixed before the first paid episode; not submitted
+Analysis plan: [`docs/analysis_plan.md`](docs/analysis_plan.md) (frozen before the first paid episode; not submitted
 to a registry). Data and analysis outputs: [`data/main_m_gpt_g1/`](data/main_m_gpt_g1/).
 
 ## Design

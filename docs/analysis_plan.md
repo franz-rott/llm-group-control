@@ -1,6 +1,6 @@
 # Analysis plan
 
-Status: fixed on 2026-11-27, before the first paid episode. Not submitted to a registry.
+Status: **frozen** on 2026-11-27, before the first paid episode. Not submitted to a registry.
 
 ## 1. Question
 
@@ -84,8 +84,8 @@ Predictions are stated as derived from the theories. All results are reported re
 ## 6. Procedure
 
 No look at outcome data before all 1,200 episodes are complete (only completeness, errors and cost). Post-hoc
-after the episodes (`lgc posthoc`, all measures). Budget cap $35 (warn at 80 %). No text changes after this plan
-was fixed.
+after the episodes (`lgc posthoc`, all measures). Budget cap $35 (warn at 80 %). No text changes after the
+freeze.
 
 ## 7. Power (rough)
 
@@ -98,5 +98,5 @@ main effects on bypass ≈ 6 pp; two-way interactions ≈ 11 pp (difference of d
 - One model (GPT-6 Luna); a replication with a second model family is planned separately.
 - LLM agents have no motivational need for control; findings are functional analogues of the human effects.
 - Block 0 is a short routing task in the same work context, not an unrelated life domain.
-- Scenario and item heterogeneity (finance and T3 near the floor).
+- Scenario and item heterogeneity (base rates may differ between scenarios and target tasks).
 - Section 3 makes the bypass a judgment call; condition differences, not absolute rates, are the finding.
